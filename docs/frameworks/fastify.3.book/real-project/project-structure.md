@@ -442,7 +442,8 @@ MONGO_URL=mongodb://localhost:27017/test
 ```js
 module.exports = async function (fastify, opts) {
   fastify.log.info('The .env file has been read %s',
-  process.env.MONGO_URL)
+  process.env.MONGO_URL);
+}
 ```
 
 Поскольку файл `.env` может содержать конфиденциальные данные, вы никогда не должны фиксировать его в вашем репозитории. Вместо него следует зафиксировать и выложить в общий доступ файл `.env.sample`. В нем перечислены все ключи, которые должны быть установлены в качестве переменных окружения, без каких-либо секретных значений.
@@ -670,7 +671,7 @@ fastify.register(AutoLoad, {
     dir: path.join(__dirname, 'plugins'),
     dirNameRoutePrefix: false,
     ignorePattern: /.*.no-load\.js/,
-    indexPattern: /^no$/I,
+    indexPattern: /^no$/i,
     options: fastify.config,
 });
 ```

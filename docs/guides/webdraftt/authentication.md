@@ -121,7 +121,7 @@ passport.authenticate('local', {
 	successRedirect: '/home',
 	failureRedirect: '/login',
 	failureFlash: true
-}));
+});
 ```
 
 Далее идем к функции промежуточной обработки `passport.use()`, в которой определена логика Node.js аутентификации с помощью выбранной стратегии. В приведенном примере при создании экземпляра стратегии `LocalStrategy` ее конструктору передается функция, которой передается три параметра:
@@ -317,7 +317,7 @@ app.get(
 
 app.get(
     '/auth/facebook/callback',
-    passport.authenticate(facebook, {
+    passport.authenticate('facebook', {
         failureRedirect: '/login',
         successRedirect: '/home',
     })

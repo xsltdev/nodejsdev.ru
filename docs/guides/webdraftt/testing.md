@@ -34,7 +34,8 @@ process.env.NODE_ENV = 'test';
 const chai = require('chai'),
     chaiHttp = require('chai-http'),
     expect = chai.expect;
-(fs = require('fs')), (server = require('./app'));
+const fs = require('fs');
+const server = require('./app');
 
 chai.use(chaiHttp);
 

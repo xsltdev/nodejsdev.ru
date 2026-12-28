@@ -52,7 +52,9 @@ oracledb
         connectString: 'localhost/XXXDB3',
     })
     .then((conn) => (connection = conn))
-    .catch((err) => throw err);
+    .catch((err) => {
+        throw err;
+    });
 ```
 
 ## Выполнение запросов
@@ -63,7 +65,9 @@ oracledb
 connection
     .execute(`SELECT *  FROM cars`)
     .then((result) => console.log(result))
-    .catch((err) => throw err);
+    .catch((err) => {
+        throw err;
+    });
 ```
 
 Если в запросе вам необходимо использовать переданные с клиента данные, то для безопасности осуществления SQL-инъекции внешние данные передаются в запрос вторым параметром в виде массива.
@@ -74,7 +78,9 @@ connection
         'Audi',
     ])
     .then((result) => console.log(result))
-    .catch((err) => throw err);
+    .catch((err) => {
+        throw err;
+    });
 ```
 
 В самом запросе внешние данные определяются с помощью двоеточия и имени параметра. Но их подстановка будет происходить по порядку: для первой переменной в запросе - первое значение из массива и т. д.

@@ -436,7 +436,7 @@ const legacyPacket = Buffer.from([
 
 ```js
 {
-  signature: 60158,
+  signature: 51966,
   deviceId: 57005,
   voltage: 5,
   status: 1,

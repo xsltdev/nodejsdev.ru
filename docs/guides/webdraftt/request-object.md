@@ -61,7 +61,7 @@ app.get('/', (req, res) => {
 
 ```js
 const express = require("express"),
-		router = express.Router(),
+		router = express.Router();
 
 router.get('/books', (req, res) => {
 	/*
@@ -80,7 +80,7 @@ app.use('/api', router)
 
 ```js
 const express = require("express"),
-		router = express.Router(),
+		router = express.Router();
 
 router.get('/books', (req, res) => {
 	/*

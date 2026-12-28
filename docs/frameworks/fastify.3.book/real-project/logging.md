@@ -74,14 +74,11 @@ const log = pino({ level: 'debug' })
 log.debug('Hello world') // [1]
 // {"level":30,"time":1644055693539,"msg":"Hello world"}
 log.info('Hello world from %s', 'Fastify') // [2]
-// {"level":30,"time":1644055693539,"msg":"Hello world from
-   Fastify"}
+// {"level":30,"time":1644055693539,"msg":"Hello world from Fastify"}
 log.info({ hello: 'world' }, 'Cheers') // [3]
-// {"level":30,"time":1644055693539,"hello":"world","msg":
-   "Cheers"}
+// {"level":30,"time":1644055693539,"hello":"world","msg":"Cheers"}
 log.info({ hello: 'world' }, 'Cheers %s', 'me') // [4]
-// {"level":30,"time":1644055693539,"hello":"world","msg":
-   "Cheers me"}
+// {"level":30,"time":1644055693539,"hello":"world","msg":"Cheers me"}
 ```
 
 Первый синтаксис, `[1]`, регистрирует простое строковое сообщение. Он помогает в отладке и трассировке. Второй интерфейс, `[2]`, показывает нам, как Pino интерполирует строки: когда найден первый строковый аргумент, все последующие параметры будут использованы для заполнения его заполнителя. В примере кода `[2]` мы используем `%s` для заполнителя строки: вы можете использовать `%d` для чисел и `%o` для объектов JSON.
