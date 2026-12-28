@@ -14,7 +14,7 @@ _app.js_
 
 ```js
 const express = require('express'),
-		app = express());
+		app = express();
 
 const host = '127.0.0.1';
 const port = 7000;
@@ -66,7 +66,7 @@ app.get('/api/*', (req, res) => {...});
 
 ```js
 // /api/users/1, /api/clients/2, ...
-app.get(\/api\/.*s\/[0-9]+$, (req, res) => {...});
+app.get(/\/api\/.*s\/[0-9]+$/, (req, res) => {...});
 ```
 
 !!! note ""
@@ -89,7 +89,7 @@ app.all('/api/users', (req, res) => {...});
 Использование метода `route()` дает возможность сразу определить для одного URL обработчики для разных HTTP методов.
 
 ```js
-app.route('/api/users');
+app.route('/api/users')
 	.post((req, res) => {...})
 	.put((req, res) => {...})
 	.delete((req, res) => {...});

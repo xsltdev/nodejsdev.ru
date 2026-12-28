@@ -173,7 +173,7 @@ title: {
 	type: Sequelize.STRING,
 	allowNull: false,
 	set(value){
-		this.setDataValue('title', `${this.getDataValue('author')}, ${this.getDataValue('author')}`);
+		this.setDataValue('title', `${this.getDataValue('author')}, ${value}`);
 	}
 }
 ```
@@ -406,16 +406,16 @@ sequelize.car.count().then((count) => console.log(count));
 sequelize.car.max('year').then((max) => console.log(max));
 
 //получение данных связанной таблицы
-sequelize.driver.findAll(
-    (include: [
+sequelize.driver.findAll({
+    include: [
         {
             model: Car, //здесь передается модель
             through: {
                 attributes: ['model', 'year'],
             },
-        }
-    ])
-);
+        },
+    ],
+});
 ```
 
 !!! note ""
@@ -519,7 +519,7 @@ Driver.init({
 	sequelize,
 	modelName: 'driver',
 	hooks: {
-		beforeCreate(record, opts) => {
+		beforeCreate(record, opts) {
 			console.log(record);
 			console.log(opts);
 		}

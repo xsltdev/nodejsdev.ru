@@ -288,10 +288,10 @@ await pipeline(
 
 Удобно для простых преобразований: вместо класса `Transform` — inline-генератор. Читается как цикл: **для каждого входного чанка — выходной чанк.**
 
-Можно использовать обычные async-функции, возвращающие async iterable:
+Можно вынести преобразование в именованный async-генератор:
 
 ```
-async function uppercase(source) {
+async function* uppercase(source) {
   for await (const chunk of source) {
     yield chunk.toString().toUpperCase();
   }

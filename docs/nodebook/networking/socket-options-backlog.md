@@ -458,7 +458,7 @@ const ok = socket.write(Buffer.alloc(64 * 1024));
 
 if (!ok) {
   socket.once("drain", resumeWork);
-});
+}
 ```
 
 `false` от `write` — давление stream; ядро, окно TCP и congestion — отдельные слои.

@@ -274,7 +274,7 @@ function syncHandler(request, reply) {
 
 ```js
 const err = new Error('app error') // [1]
-err.code = ‹ERR-001› // [2]
+err.code = 'ERR-001' // [2]
 err.statusCode = 400 // [3]
 ```
 
@@ -289,7 +289,7 @@ err.statusCode = 400 // [3]
 ```json
 {
     "statusCode": 400,
-    "code": "ERR001",
+    "code": "ERR-001",
     "error": "Bad Request",
     "message": "app error"
 }

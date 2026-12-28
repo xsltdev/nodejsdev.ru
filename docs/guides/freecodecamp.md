@@ -3958,7 +3958,7 @@ fs.readdirSync(folderPath);
 ```js
 fs.readdirSync(folderPath).map(fileName => {
   return path.join(folderPath, fileName)
-}
+});
 ```
 
 Можно также отфильтровать результаты, чтобы вернуть только файлы и исключить папки:
@@ -5185,7 +5185,7 @@ connection.query(
 ```js
 const id = 223
 const author = 'Flavio'
-connection.query('SELECT * FROM todos WHERE id = ? AND author = ?', [id, author], (error,
+connection.query('SELECT * FROM todos WHERE id = ? AND author = ?', [id, author], (error, todos, fields) => {
   if (error) {
     console.error('An error occurred while executing the query')
     throw error
@@ -5200,7 +5200,7 @@ connection.query('SELECT * FROM todos WHERE id = ? AND author = ?', [id, author]
 
 ```js
 const todo = {
-  thing: 'Buy the milk'
+  thing: 'Buy the milk',
   author: 'Flavio'
 }
 
@@ -5216,7 +5216,7 @@ connection.query('INSERT INTO todos SET ?', todo, (error, results, fields) => {
 
 ```js
 const todo = {
-  thing: 'Buy the milk'
+  thing: 'Buy the milk',
   author: 'Flavio'
 }
 
@@ -5224,11 +5224,11 @@ connection.query('INSERT INTO todos SET ?', todo, (error, results, fields) => {
   if (error) {
     console.error('An error occurred while executing the query')
     throw error
-  }}
+  }
 
-  const id = results.resultId
+  const id = results.insertId
   console.log(id)
-)
+})
 ```
 
 #### Закрыть соединение
